@@ -12,10 +12,6 @@ let catalogReady = false;
 let catalogFailed = false;
 let BOOKS = [];
 
-/* Anggota tim pengelola. Isi sesuai kelompok, contoh:
-   { nama: 'Nama Lengkap', peran: 'Desain antarmuka' } */
-const TIM = [];
-
 /* Banner peringatan (dari rancangan "Tampilan peringatan") */
 const DAYS = [
   { m:4, d:23, t:'Hari Buku dan Hak Cipta Sedunia', img:'hari-buku',
@@ -407,7 +403,7 @@ document.addEventListener('focusin', e => { if (!e.target.closest('.has-sub')) c
 
 /* ===================== PENCARIAN CEPAT (Ctrl+K) ===================== */
 const PAGES = [['Beranda','index.html'],['Koleksi buku ajar','koleksi.html'],['Layanan','layanan.html'],['Profil & latar belakang','profil.html'],
-  ['Visi & misi','profil.html#visi-misi'],['Filosofi logo','profil.html#filosofi'],['Tim pengelola','profil.html#tim']];
+  ['Visi & misi','profil.html#visi-misi'],['Filosofi logo','profil.html#filosofi'],['Tim pengelola','tim.html']];
 let items = [], sel = 0;
 function palRender(){
   const t = norm($('#palInput').value.trim()), w = t.split(/\s+/).filter(Boolean);
@@ -565,11 +561,6 @@ $('#msgs').onclick = e => {
     else location.href = 'koleksi.html#semester-' + s.dataset.semGo;
   }
 };
-
-/* ===================== TIM PENGELOLA ===================== */
-if ($('#timList')) $('#timList').innerHTML = TIM.length
-  ? TIM.map(a => `<li><b>${esc(a.nama)}</b><span>${esc(a.peran||'')}</span></li>`).join('')
-  : '<li class="tim-empty">Daftar anggota Kelompok 2 belum diisi. Tambahkan di array TIM pada script.js.</li>';
 
 if (onKoleksi) render();
 loadBooksFromSheet();

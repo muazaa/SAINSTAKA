@@ -53,7 +53,13 @@ if(s.hc)d.classList.add('hc');if(s.hl)d.classList.add('hl');}catch(e){}
               <span>e-Resources &amp; iPusnas<small>Jurnal internasional dan pinjam e-book</small></span></a></li>
           </ul>
         </li>
-        <li><a href="profil.html" aria-current="page">Profil</a></li>
+        <li class="has-sub">
+          <button class="dd" type="button" aria-expanded="false" aria-controls="sub-profil" data-current="page">Profil <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="sub profile-sub" id="sub-profil">
+            <li><a href="profil.html" aria-current="page">Profil &amp; Latar Belakang</a></li>
+            <li><a href="tim.html">Tim Pengelola</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
     <button class="kbtn" type="button" data-pal aria-label="Cari cepat (Ctrl+K)">
@@ -73,7 +79,7 @@ if(s.hc)d.classList.add('hc');if(s.hl)d.classList.add('hl');}catch(e){}
     </div>
 
     <div class="vm" id="visi-misi">
-      <h3>Visi &amp; Misi</h3>
+      <h2>Visi &amp; Misi</h2>
       <div class="vm-grid">
         <div>
           <span class="vm-k">Visi</span>
@@ -93,16 +99,11 @@ if(s.hc)d.classList.add('hc');if(s.hl)d.classList.add('hl');}catch(e){}
     <div class="filo" id="filosofi">
       <img src="assets/logo/sainstaka.png" alt="Logo SAINSTAKA, burung yang terbang dari buku terbuka" width="360" height="314" loading="lazy">
       <div>
-        <h3>Filosofi Logo</h3>
+        <h2>Filosofi Logo</h2>
         <p>Logo buku burung menyampaikan pesan bahwa literasi adalah sarana untuk membebaskan pikiran, mengembangkan potensi, dan meraih cita-cita. Halaman buku yang terbuka berubah menjadi sayap, seperti pengetahuan yang membawa pembacanya terbang lebih jauh.</p>
       </div>
     </div>
 
-    <div class="tim" id="tim">
-      <h3>Tim Pengelola</h3>
-      <p class="tim-sub">Tum Siti Syarifah · Mata kuliah Jaringan Komputer dan Desain Web · IPII UIN Sunan Gunung Djati Bandung</p>
-      <ul class="tim-list" id="timList"></ul>
-    </div>
   </div>
 </section>
 </main>
@@ -184,7 +185,13 @@ if(s.hc)d.classList.add('hc');if(s.hl)d.classList.add('hl');}catch(e){}
   <a href="koleksi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.8-1 3.7 15.5-3.8 1z"/></svg>Koleksi</a>
   <button type="button" data-pal><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Cari</button>
   <a href="layanan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Layanan</a>
-  <a href="profil.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Profil</a>
+  <div class="has-sub tab-profile">
+    <button class="dd" type="button" aria-expanded="false" aria-controls="sub-profil-mobile" data-section-active><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Profil</button>
+    <ul class="sub profile-sub" id="sub-profil-mobile">
+      <li><a href="profil.html" aria-current="page">Profil &amp; Latar Belakang</a></li>
+      <li><a href="tim.html">Tim Pengelola</a></li>
+    </ul>
+  </div>
 </nav>
 
 <script src="script.js"></script>
