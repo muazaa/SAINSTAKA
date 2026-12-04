@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sainstaka.github.io/SAINSTAKA/sitemap.xml
