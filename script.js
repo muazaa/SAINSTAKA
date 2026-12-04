@@ -565,36 +565,56 @@ $('#msgs').onclick = e => {
 if (onKoleksi) render();
 loadBooksFromSheet();
 
-/* ===================== PENGUNJUNG (BERANDA) =====================
-   Setiap pengunjung yang masuk dengan akun dicatat satu kali di
-   kunjungan/<id>, beserta jumlah hari berbeda ia berkunjung.
-   Versi online di Claude memakai penyimpanan bersama artifact.
-   Saat file dibuka langsung dari komputer, penyimpanan itu tidak ada,
-   jadi angkanya tidak ditampilkan. */
+/* ===================== PENGUNJUNG (REALTIME, FIREBASE) =====================
+   Pengunjung = browser unik. Kunjungan = maksimal 1 per browser per hari.
+   Online = tab yang sedang membuka SAINSTAKA. */
+const FIREBASE_CONFIG = {
+  apiKey: 'ISI_API_KEY',
+  databaseURL: 'ISI_DATABASE_URL',
+  projectId: 'ISI_PROJECT_ID'
+};
+
 async function hitungPengunjung(){
-  const n = $('#statVisit'); if (!n) return;
-  const note = $('#statVisitNote'), unit = $('#statVisitUnit');
-  const off = msg => { n.textContent = '–'; unit.textContent = ''; note.textContent = msg; };
-  if (!window.claude || typeof window.claude.use !== 'function')
-    return off('Hitungan pengunjung aktif saat SAINSTAKA dibuka lewat link online.');
-  const timer = setTimeout(() => off('Data pengunjung belum bisa dimuat. Coba muat ulang halaman nanti.'), 10000);
-  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-  if (!db || !user){ clearTimeout(timer); return off('Masuk ke akun Claude untuk melihat jumlah pengunjung.'); }
-  const id = await user.id();
-  if (id){
-    const today = new Date().toISOString().slice(0,10), ref = db.collection('kunjungan').doc(id);
+  const n = $('#statVisit'), note = $('#statVisitNote'), unit = $('#statVisitUnit');
+  const off = msg => { if (!n) return; n.textContent = '–'; unit.textContent = ''; note.textContent = msg; };
+  if (FIREBASE_CONFIG.databaseURL.startsWith('ISI_')) return off('Statistik pengunjung belum diatur.');
+  const timer = setTimeout(() => off('Data pengunjung belum bisa dimuat.'), 10000);
+  const gagal = e => { console.warn('Statistik:', e); clearTimeout(timer); off('Data pengunjung belum bisa dimuat.'); };
+  try{
+    const base = 'https://www.gstatic.com/firebasejs/10.12.0/';
+    const { initializeApp } = await import(base + 'firebase-app.js');
+    const { getDatabase, ref, set, push, remove, onValue, onDisconnect, increment } = await import(base + 'firebase-database.js');
+    const db = getDatabase(initializeApp(FIREBASE_CONFIG));
+    const tambah = path => set(ref(db, path), increment(1));
+
+    // catat pengunjung baru dan kunjungan harian
     try{
-      const snap = await ref.get();
-      if (!snap.exists) await ref.set({ pertama: today, terakhir: today, hari: 1 });
-      else if (snap.data().terakhir !== today) await ref.update({ terakhir: today, hari: (snap.data().hari || 1) + 1 });
-    }catch(e){ /* akses lihat saja: tidak bisa mencatat, tetap boleh membaca */ }
-  }
-  db.collection('kunjungan').onSnapshot(q => {
-    clearTimeout(timer);
-    const hari = q.docs.reduce((t,d) => t + (Number(d.data().hari) || 1), 0);
-    n.textContent = q.size.toLocaleString('id-ID');
-    unit.textContent = 'orang';
-    note.textContent = q.size ? `${hari.toLocaleString('id-ID')} kunjungan sejak SAINSTAKA dibuka` : 'Belum ada kunjungan yang tercatat.';
-  }, () => { clearTimeout(timer); off('Data pengunjung belum bisa dimuat.'); });
+      const today = new Date().toLocaleDateString('en-CA');
+      const last = localStorage.getItem('sainstaka-kunjungan');
+      if (last !== today){
+        localStorage.setItem('sainstaka-kunjungan', today);
+        if (!last) tambah('statistik/pengunjung').catch(console.warn);
+        tambah('statistik/kunjungan').catch(console.warn);
+      }
+    }catch(e){ /* penyimpanan browser diblokir: tidak dihitung */ }
+
+    // catat status online; terhapus otomatis saat tab ditutup
+    const saya = push(ref(db, 'online'));
+    onValue(ref(db, '.info/connected'), s => {
+      if (s.val()) onDisconnect(saya).remove().then(() => set(saya, true)).catch(console.warn);
+    });
+
+    if (!n) return clearTimeout(timer);
+    let total = {}, online = 0, siap = false;
+    const tampil = () => {
+      if (!siap) return;
+      clearTimeout(timer);
+      n.textContent = (total.pengunjung || 0).toLocaleString('id-ID');
+      unit.textContent = 'orang';
+      note.textContent = `${online.toLocaleString('id-ID')} sedang online · ${(total.kunjungan || 0).toLocaleString('id-ID')} kunjungan`;
+    };
+    onValue(ref(db, 'statistik'), s => { total = s.val() || {}; siap = true; tampil(); }, gagal);
+    onValue(ref(db, 'online'), s => { online = s.size; tampil(); }, gagal);
+  }catch(e){ gagal(e); }
 }
 hitungPengunjung();
