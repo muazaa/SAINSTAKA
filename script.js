@@ -569,9 +569,9 @@ loadBooksFromSheet();
    Pengunjung = browser unik. Kunjungan = maksimal 1 per browser per hari.
    Online = tab yang sedang membuka SAINSTAKA. */
 const FIREBASE_CONFIG = {
-  apiKey: 'ISI_API_KEY',
-  databaseURL: 'ISI_DATABASE_URL',
-  projectId: 'ISI_PROJECT_ID'
+  apiKey: 'AIzaSyAm1Dx8368VbE1IkMzhF8gF34IuSTGF1A4',
+  databaseURL: 'https://sainstaka-ce91e-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'sainstaka-ce91e'
 };
 
 async function hitungPengunjung(){
