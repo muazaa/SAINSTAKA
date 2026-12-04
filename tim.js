@@ -4,7 +4,7 @@
   const groups = [
     { title:'Pimpinan Project', icon:'♛', description:'Mengoordinasikan seluruh proses pengembangan website.', members:[['Shalsa Fharsya Aini','1245060072','Pimpinan Project.jpg','Pimpinan Project']] },
     { title:'Divisi Jaringan', icon:'◎', folder:'Divisi Jaringan', description:'Mengelola jaringan dan kebutuhan teknis website.', files:[
-      'Ketua Divisi_Kristi Putri Nabila_1245060047.jpg', 'Gagan Ganjar Nugraha_1245060075.jpg', 'lutfiah Azzahra_ 1245060053.jpg', 'Nayla Zahira Shofa_1245060057.jpg', 'Siti Kamilah_1245060047.jpg'
+      'Ketua Divisi_Kristi Putri Nabila_1245060047.jpg', 'Gagan Ganjar Nugraha_1245060075.jpg', 'lutfiah Azzahra_ 1245060053.jpg', 'Nayla Zahira Shofa_1245060057.jpg', 'Siti Kamilah_1245060055.jpg'
     ] },
     { title:'Divisi Riset', icon:'⌕', folder:'Divisi Riset', description:'Melakukan riset dan mengumpulkan referensi.', files:[
       'Ketua Divisi_Mira Juliyani Rahayu (1245060073).jpg', 'Najla Khairunnisa (1245060042).jpg', 'Siti Syarifah Nur Fuadah (1245060049).jpg', 'Yumna Nailah Mumtazah (1245060066).jpg'
